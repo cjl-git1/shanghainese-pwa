@@ -70,9 +70,14 @@ function playUrl(url) {
   stopSpeaking();
   return new Promise((resolve) => {
     let finished = false;
+    // 兜底：网络卡住 / 音频加载不出来时，最多等 10 秒就往下走，不让孩子干等
+    const hard = setTimeout(() => {
+      if (my === token) fin(false);
+    }, 10000);
     const fin = (ended) => {
       if (finished) return;
       finished = true;
+      clearTimeout(hard);
       audio.onended = null;
       audio.onerror = null;
       resolve({ ended });
