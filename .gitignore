@@ -1,0 +1,17 @@
+# Python / 模型（体积大，不入库）
+.venv-tts/
+.venv-cosy/
+models/
+__pycache__/
+*.pyc
+*.part
+
+# 本地临时
+.DS_Store
+Thumbs.db
+
+# 可选本机服务生成的临时音频
+local_server/out/
+
+# 单文件打包产物（node scripts/build_single.mjs 可随时重建）
+阿宝讲上海话.html

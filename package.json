@@ -1,0 +1,10 @@
+{
+  "name": "shanghainese-kids",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "上海话小囡对话 —— 给 3 岁孩子的上海话场景对话 + 聊天 PWA（零花费、离线可用）",
+  "scripts": {
+    "check": "node scripts/check_content.mjs"
+  }
+}
