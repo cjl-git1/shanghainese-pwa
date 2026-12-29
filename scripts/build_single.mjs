@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 // 打包成单文件版：阿宝讲上海话.html
-// 把样式、全部 JS 模块、台词、音频清单（wav 以 data URI 内嵌）塞进一个 HTML，
+// 把样式、全部 JS 模块、台词、音频清单（mp3 以 data URI 内嵌）塞进一个 HTML，
 // 双击就能在浏览器里直接打开，不需要本地服务器、不依赖旁边的文件。
 // 用法：node scripts/build_single.mjs   （改完台词并重新生成语音后重跑一次）
 
@@ -102,7 +102,8 @@ for (const [key, entry] of Object.entries(manifest)) {
   }
   const buf = readFileSync(fp);
   bytes += buf.length;
-  inline[key] = { vits: `data:audio/wav;base64,${buf.toString("base64")}` };
+  const mime = /\.mp3$/i.test(rel) ? "audio/mpeg" : "audio/wav";
+  inline[key] = { vits: `data:${mime};base64,${buf.toString("base64")}` };
 }
 const manifestJson = JSON.stringify(inline).replace(/</g, "\\u003c");
 

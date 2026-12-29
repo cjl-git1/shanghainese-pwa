@@ -16,7 +16,7 @@
 
 ## 一点五、最简单：双击打开（单文件版）
 
-直接双击项目根目录的 **`阿宝讲上海话.html`** 就能用——样式、代码、台词、211 句上海话音频全部内嵌在这一个文件里（约 22MB），不需要启动服务器、不需要联网，双击后默认浏览器就打开。
+直接双击项目根目录的 **`阿宝讲上海话.html`** 就能用——样式、代码、台词、211 句上海话音频（mp3）全部内嵌在这一个文件里（约 4.3MB），不需要启动服务器、不需要联网，双击后默认浏览器就打开。
 
 - 改完台词或重新生成语音后，跑一次 `node scripts\build_single.mjs` 重新打包（`scripts\tts_vits\run.cmd` 会自动帮你跑）。
 - 单文件版里跟读录音在部分浏览器（file:// 下）可能不可用，按钮会自动隐藏；麦克风跟读和 PWA 离线安装请用下面的服务器版 / GitHub Pages 版。
@@ -41,7 +41,7 @@ scripts\tts_vits\run.cmd                # 首次会自动建 .venv-tts、装依�
 ```
 
 - `run.cmd` 之后会调用 `scripts\tts_vits\gen_vits.py`：从 `audio/lines.json` 读全部台词，用
-  [CjangCjengh/Shanghainese-TTS](https://huggingface.co/spaces/CjangCjengh/Shanghainese-TTS) 的 VITS 上海话模型（汉字/词 → 吴语拼音 → IPA → 语音）合成到 `audio/vits/<key>.wav`，并更新 `audio/manifest.json`。
+  [CjangCjengh/Shanghainese-TTS](https://huggingface.co/spaces/CjangCjengh/Shanghainese-TTS) 的 VITS 上海话模型（汉字/词 → 吴语拼音 → IPA → 语音）合成到 `audio/vits/<key>.wav`；接着 `node scripts\encode_mp3.mjs` 把它们压成 `audio/mp3/<key>.mp3`（64kbps，约 3.1MB，比 wav 小 5 倍，手机加载快很多），并把 `audio/manifest.json` 指向 mp3。
 - 已有音频会自动跳过；`--force` 全部重生成；`--only <key>` 只生成某几句；`--dry` 只看覆盖率。
 - 两个说话人分别给「阿宝 / 囡囡」和「大人角色」，囡囡再升一点调，区分得更清楚。
 - 手动准备环境（脚本已内置，供参考）：
@@ -49,7 +49,7 @@ scripts\tts_vits\run.cmd                # 首次会自动建 .venv-tts、装依�
   py -3.12 -m venv .venv-tts
   .venv-tts\Scripts\python.exe -m pip install -i https://pypi.tuna.tsinghua.edu.cn/simple numpy cn2an opencc-python-reimplemented torch
   ```
-- 模型文件在 `models/vits-wu/`（已 gitignore，不入库）；`audio/vits/*.wav` 和 `audio/manifest.json` 要提交，手机才听得到。
+- 模型文件在 `models/vits-wu/`、wav 源文件在 `audio/vits/`（都在 gitignore 里，不入库）；仓库提交 `audio/mp3/*.mp3` 和 `audio/manifest.json`，手机才听得到。压 mp3 需要先在项目根目录 `npm install`（装纯 JS 的 `@breezystack/lamejs`，不用 ffmpeg）。
 - ⚠️ 该 VITS 模型页声明**禁止商用**；这里是家庭自用，没问题。若想换音色/更高保真，见下节。
 
 ### 可选：CosyVoice2-Wu（更高保真，慢）
@@ -119,9 +119,10 @@ js/lines.js     收集台词（覆盖率 / 预取）
 js/parent.js    家长角落
 data/*.js       台词（scenes / chat / ui）
 data/ref/       参考词表与 NOTICE（不参与运行）
-audio/          lines.json、manifest.json、vits/*.wav、cosy/*.wav
+audio/          lines.json、manifest.json、mp3/*.mp3（提交）、vits/*.wav（不提交）
 scripts/check_content.mjs   校验 + 生成清单与对照表
-scripts/build_single.mjs    打包单文件版 阿宝讲上海话.html（内嵌全部音频）
+scripts/encode_mp3.mjs      把 audio/vits 的 wav 压成 audio/mp3（64kbps）
+scripts/build_single.mjs    打包单文件版 阿宝讲上海话.html（内嵌全部 mp3 音频）
 scripts/tts_vits/           主力语音生成（VITS，免费）
 scripts/tts_cosy/           可选高保真（CosyVoice2-Wu，免费但慢）
 scripts/gen_icons.py        生成 PWA 图标（Pillow）
@@ -140,10 +141,10 @@ python -m http.server 8000          # 或无音频时也可先用浏览器语音
 ```
 
 已做的验证（headless Chrome 430×880 手机视口 + 本机）：
-- 无音频时浏览器普通话兜底、有音频时本地 wav 播放，都能完整走完第 1 关并写入 ⭐；聊天话题「小动物」完整走通（聊天不加星）。
+- 无音频时浏览器普通话兜底、有音频时本地音频（mp3 / 单文件内嵌）播放，都能完整走完第 1 关并写入 ⭐；聊天话题「小动物」完整走通（聊天不加星）。
 - 家长入口长按 3 秒进入，台词对照 214 行、语音 Tab、设置 Tab 正常。
 - 跟读：用 Chrome 假麦克风录 5 秒自动停 → 自动回放 → 按钮恢复 → 继续点选项正常。
-- 语音：VITS 生成 211 句（约 16MB，平均 1–2 秒/句）；发现模型第 2 个说话人听不清，已全部改用第 1 个说话人并用语速/音调区分角色。
+- 语音：VITS 生成 211 句 wav（约 16MB，平均 1–2 秒/句），压 mp3 后约 3.1MB；发现模型第 2 个说话人听不清，已全部改用第 1 个说话人并用语速/音调区分角色。
 - 发音自检：`.venv-tts\Scripts\python.exe scripts\verify_audio_asr.py`（需 `sherpa-onnx` + `models/asr-wu/` 的 133MB 模型）把 211 句音频用吴语 ASR 听写回来，归一化字符错误率 **17.8%**（ASR 在真实长语音上的基线约 14%，短句语气词更容易听错）。据此改掉了「晚安 / 好梦」等模型读不准的说法，并替换了几句听不清的台词。
 - 可选「随便聊」：stub 大模型下动态回复、音频播放、下一轮推进正常；没有大模型时 502，App 落回预设回复。
 - **还没做的**：真机（iPhone/Android 加到主屏幕）、真实 llama.cpp/Ollama 模型、可选 CosyVoice2-Wu 高保真语音。
