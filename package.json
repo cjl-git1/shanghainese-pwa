@@ -6,6 +6,7 @@
   "description": "上海话小囡对话 —— 给 3 岁孩子的上海话场景对话 + 聊天 PWA（零花费、离线可用）",
   "scripts": {
     "check": "node scripts/check_content.mjs",
+    "build": "node scripts/build_web.mjs && node scripts/build_single.mjs",
     "mp3": "node scripts/encode_mp3.mjs",
     "single": "node scripts/build_single.mjs"
   },

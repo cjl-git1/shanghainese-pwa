@@ -4,7 +4,7 @@ import { chatTopics } from "./data/chat.js";
 import { ui } from "./data/ui.js";
 import { addStar, totalStars, getSettings, hasStar } from "./js/store.js";
 import { speak, speakUrl, stopAll, prefetch } from "./js/player.js";
-import { itemEntries } from "./js/lines.js";
+import { turnEntries } from "./js/lines.js";
 import {
   recorderSupported,
   startRecording,
@@ -135,10 +135,7 @@ function showList(kind) {
   screen.querySelectorAll(".card").forEach((btn) => {
     const i = Number(btn.dataset.i);
     btn.addEventListener("click", () => enterItem(kind, i));
-    btn.addEventListener("pointerenter", () => prefetch(itemEntries(list[i])));
   });
-  // 空闲时预取第 1 关 / 第 1 个话题音频，方便离线
-  prefetch(itemEntries(list[0]));
 }
 
 /* ============================ 对话页 ============================ */
@@ -161,7 +158,7 @@ function enterItem(kind, idx) {
     recState: "idle", // idle | recording | stopping | playing
     run: runId,
   };
-  prefetch(itemEntries(item));
+  prefetch(turnEntries(item, 0)); // 只预取当前这一轮的 5 句
   renderPlay();
   sayTurn();
 }
@@ -267,6 +264,8 @@ async function sayTurn() {
   if (cur.phase !== "say") return;
   cur.phase = "choose";
   renderPlay();
+  // 孩子正在想/录音的时候，后台把下一轮用到的那几句先取好
+  prefetch(turnEntries(cur.item, cur.turn + 1));
 }
 
 function bindMic(mic, screen) {
@@ -476,6 +475,11 @@ function openParent() {
 /* ============================ 启动 ============================ */
 
 showHome();
+window.__SHX_BOOTED__ = true;
+{
+  const bootErr = document.getElementById("boot-error");
+  if (bootErr) bootErr.remove();
+}
 
 // 切到后台时把声音停掉
 document.addEventListener("visibilitychange", () => {

@@ -1,635 +1,846 @@
 {
   "14001382": {
-    "vits": "audio/mp3/14001382.mp3"
+    "vits": "audio/mp3/14001382.mp3",
+    "cosy": "audio/mp3-cosy/14001382.mp3"
   },
   "37485805": {
-    "vits": "audio/mp3/37485805.mp3"
+    "vits": "audio/mp3/37485805.mp3",
+    "cosy": "audio/mp3-cosy/37485805.mp3"
   },
   "90804484": {
-    "vits": "audio/mp3/90804484.mp3"
+    "vits": "audio/mp3/90804484.mp3",
+    "cosy": "audio/mp3-cosy/90804484.mp3"
   },
   "91019009": {
-    "vits": "audio/mp3/91019009.mp3"
+    "vits": "audio/mp3/91019009.mp3",
+    "cosy": "audio/mp3-cosy/91019009.mp3"
   },
   "015c7e5e": {
-    "vits": "audio/mp3/015c7e5e.mp3"
+    "vits": "audio/mp3/015c7e5e.mp3",
+    "cosy": "audio/mp3-cosy/015c7e5e.mp3"
   },
   "01c1a75f": {
-    "vits": "audio/mp3/01c1a75f.mp3"
+    "vits": "audio/mp3/01c1a75f.mp3",
+    "cosy": "audio/mp3-cosy/01c1a75f.mp3"
   },
   "0292edd6": {
-    "vits": "audio/mp3/0292edd6.mp3"
+    "vits": "audio/mp3/0292edd6.mp3",
+    "cosy": "audio/mp3-cosy/0292edd6.mp3"
   },
   "05f37ee1": {
-    "vits": "audio/mp3/05f37ee1.mp3"
+    "vits": "audio/mp3/05f37ee1.mp3",
+    "cosy": "audio/mp3-cosy/05f37ee1.mp3"
   },
   "06305a22": {
-    "vits": "audio/mp3/06305a22.mp3"
+    "vits": "audio/mp3/06305a22.mp3",
+    "cosy": "audio/mp3-cosy/06305a22.mp3"
   },
   "0654118f": {
-    "vits": "audio/mp3/0654118f.mp3"
+    "vits": "audio/mp3/0654118f.mp3",
+    "cosy": "audio/mp3-cosy/0654118f.mp3"
   },
   "073a944d": {
-    "vits": "audio/mp3/073a944d.mp3"
+    "vits": "audio/mp3/073a944d.mp3",
+    "cosy": "audio/mp3-cosy/073a944d.mp3"
   },
   "08a097fd": {
-    "vits": "audio/mp3/08a097fd.mp3"
+    "vits": "audio/mp3/08a097fd.mp3",
+    "cosy": "audio/mp3-cosy/08a097fd.mp3"
   },
   "0a38dab4": {
-    "vits": "audio/mp3/0a38dab4.mp3"
+    "vits": "audio/mp3/0a38dab4.mp3",
+    "cosy": "audio/mp3-cosy/0a38dab4.mp3"
   },
   "0a671873": {
-    "vits": "audio/mp3/0a671873.mp3"
+    "vits": "audio/mp3/0a671873.mp3",
+    "cosy": "audio/mp3-cosy/0a671873.mp3"
   },
   "0b979cde": {
-    "vits": "audio/mp3/0b979cde.mp3"
+    "vits": "audio/mp3/0b979cde.mp3",
+    "cosy": "audio/mp3-cosy/0b979cde.mp3"
   },
   "0d42a724": {
-    "vits": "audio/mp3/0d42a724.mp3"
+    "vits": "audio/mp3/0d42a724.mp3",
+    "cosy": "audio/mp3-cosy/0d42a724.mp3"
   },
   "0da4b3fc": {
-    "vits": "audio/mp3/0da4b3fc.mp3"
+    "vits": "audio/mp3/0da4b3fc.mp3",
+    "cosy": "audio/mp3-cosy/0da4b3fc.mp3"
   },
   "0ec5e6da": {
-    "vits": "audio/mp3/0ec5e6da.mp3"
+    "vits": "audio/mp3/0ec5e6da.mp3",
+    "cosy": "audio/mp3-cosy/0ec5e6da.mp3"
   },
   "0f9dc9e0": {
-    "vits": "audio/mp3/0f9dc9e0.mp3"
+    "vits": "audio/mp3/0f9dc9e0.mp3",
+    "cosy": "audio/mp3-cosy/0f9dc9e0.mp3"
   },
   "0ffb9de8": {
-    "vits": "audio/mp3/0ffb9de8.mp3"
+    "vits": "audio/mp3/0ffb9de8.mp3",
+    "cosy": "audio/mp3-cosy/0ffb9de8.mp3"
   },
   "10655bb3": {
-    "vits": "audio/mp3/10655bb3.mp3"
+    "vits": "audio/mp3/10655bb3.mp3",
+    "cosy": "audio/mp3-cosy/10655bb3.mp3"
   },
   "12ae4b59": {
-    "vits": "audio/mp3/12ae4b59.mp3"
+    "vits": "audio/mp3/12ae4b59.mp3",
+    "cosy": "audio/mp3-cosy/12ae4b59.mp3"
   },
   "130634e4": {
-    "vits": "audio/mp3/130634e4.mp3"
+    "vits": "audio/mp3/130634e4.mp3",
+    "cosy": "audio/mp3-cosy/130634e4.mp3"
   },
   "148d1ea8": {
-    "vits": "audio/mp3/148d1ea8.mp3"
+    "vits": "audio/mp3/148d1ea8.mp3",
+    "cosy": "audio/mp3-cosy/148d1ea8.mp3"
   },
   "1530355b": {
-    "vits": "audio/mp3/1530355b.mp3"
+    "vits": "audio/mp3/1530355b.mp3",
+    "cosy": "audio/mp3-cosy/1530355b.mp3"
   },
   "16c1851e": {
-    "vits": "audio/mp3/16c1851e.mp3"
+    "vits": "audio/mp3/16c1851e.mp3",
+    "cosy": "audio/mp3-cosy/16c1851e.mp3"
   },
   "1782845c": {
-    "vits": "audio/mp3/1782845c.mp3"
+    "vits": "audio/mp3/1782845c.mp3",
+    "cosy": "audio/mp3-cosy/1782845c.mp3"
   },
   "17d8e4c5": {
-    "vits": "audio/mp3/17d8e4c5.mp3"
+    "vits": "audio/mp3/17d8e4c5.mp3",
+    "cosy": "audio/mp3-cosy/17d8e4c5.mp3"
   },
   "1a1b6309": {
-    "vits": "audio/mp3/1a1b6309.mp3"
+    "vits": "audio/mp3/1a1b6309.mp3",
+    "cosy": "audio/mp3-cosy/1a1b6309.mp3"
   },
   "1c06eb48": {
-    "vits": "audio/mp3/1c06eb48.mp3"
+    "vits": "audio/mp3/1c06eb48.mp3",
+    "cosy": "audio/mp3-cosy/1c06eb48.mp3"
   },
   "1c95873a": {
-    "vits": "audio/mp3/1c95873a.mp3"
+    "vits": "audio/mp3/1c95873a.mp3",
+    "cosy": "audio/mp3-cosy/1c95873a.mp3"
   },
   "1e0933c9": {
-    "vits": "audio/mp3/1e0933c9.mp3"
+    "vits": "audio/mp3/1e0933c9.mp3",
+    "cosy": "audio/mp3-cosy/1e0933c9.mp3"
   },
   "1fb6316c": {
-    "vits": "audio/mp3/1fb6316c.mp3"
+    "vits": "audio/mp3/1fb6316c.mp3",
+    "cosy": "audio/mp3-cosy/1fb6316c.mp3"
   },
   "219f7eae": {
-    "vits": "audio/mp3/219f7eae.mp3"
+    "vits": "audio/mp3/219f7eae.mp3",
+    "cosy": "audio/mp3-cosy/219f7eae.mp3"
   },
   "223f7bb0": {
-    "vits": "audio/mp3/223f7bb0.mp3"
+    "vits": "audio/mp3/223f7bb0.mp3",
+    "cosy": "audio/mp3-cosy/223f7bb0.mp3"
   },
   "2372e700": {
-    "vits": "audio/mp3/2372e700.mp3"
+    "vits": "audio/mp3/2372e700.mp3",
+    "cosy": "audio/mp3-cosy/2372e700.mp3"
   },
   "2510f3e5": {
-    "vits": "audio/mp3/2510f3e5.mp3"
+    "vits": "audio/mp3/2510f3e5.mp3",
+    "cosy": "audio/mp3-cosy/2510f3e5.mp3"
   },
   "2a38ba10": {
-    "vits": "audio/mp3/2a38ba10.mp3"
+    "vits": "audio/mp3/2a38ba10.mp3",
+    "cosy": "audio/mp3-cosy/2a38ba10.mp3"
   },
   "2c83a909": {
-    "vits": "audio/mp3/2c83a909.mp3"
+    "vits": "audio/mp3/2c83a909.mp3",
+    "cosy": "audio/mp3-cosy/2c83a909.mp3"
   },
   "2ce613df": {
-    "vits": "audio/mp3/2ce613df.mp3"
+    "vits": "audio/mp3/2ce613df.mp3",
+    "cosy": "audio/mp3-cosy/2ce613df.mp3"
   },
   "2d091a34": {
-    "vits": "audio/mp3/2d091a34.mp3"
+    "vits": "audio/mp3/2d091a34.mp3",
+    "cosy": "audio/mp3-cosy/2d091a34.mp3"
   },
   "2e0fca2b": {
-    "vits": "audio/mp3/2e0fca2b.mp3"
+    "vits": "audio/mp3/2e0fca2b.mp3",
+    "cosy": "audio/mp3-cosy/2e0fca2b.mp3"
   },
   "30748eb8": {
-    "vits": "audio/mp3/30748eb8.mp3"
+    "vits": "audio/mp3/30748eb8.mp3",
+    "cosy": "audio/mp3-cosy/30748eb8.mp3"
   },
   "31a32671": {
-    "vits": "audio/mp3/31a32671.mp3"
+    "vits": "audio/mp3/31a32671.mp3",
+    "cosy": "audio/mp3-cosy/31a32671.mp3"
   },
   "31b6c26e": {
-    "vits": "audio/mp3/31b6c26e.mp3"
+    "vits": "audio/mp3/31b6c26e.mp3",
+    "cosy": "audio/mp3-cosy/31b6c26e.mp3"
   },
   "3261800a": {
-    "vits": "audio/mp3/3261800a.mp3"
+    "vits": "audio/mp3/3261800a.mp3",
+    "cosy": "audio/mp3-cosy/3261800a.mp3"
   },
   "344b1ece": {
-    "vits": "audio/mp3/344b1ece.mp3"
+    "vits": "audio/mp3/344b1ece.mp3",
+    "cosy": "audio/mp3-cosy/344b1ece.mp3"
   },
   "3580722f": {
-    "vits": "audio/mp3/3580722f.mp3"
+    "vits": "audio/mp3/3580722f.mp3",
+    "cosy": "audio/mp3-cosy/3580722f.mp3"
   },
   "3800d200": {
-    "vits": "audio/mp3/3800d200.mp3"
+    "vits": "audio/mp3/3800d200.mp3",
+    "cosy": "audio/mp3-cosy/3800d200.mp3"
   },
   "38dbe19e": {
-    "vits": "audio/mp3/38dbe19e.mp3"
+    "vits": "audio/mp3/38dbe19e.mp3",
+    "cosy": "audio/mp3-cosy/38dbe19e.mp3"
   },
   "3c819190": {
-    "vits": "audio/mp3/3c819190.mp3"
+    "vits": "audio/mp3/3c819190.mp3",
+    "cosy": "audio/mp3-cosy/3c819190.mp3"
   },
   "3e14f73d": {
-    "vits": "audio/mp3/3e14f73d.mp3"
+    "vits": "audio/mp3/3e14f73d.mp3",
+    "cosy": "audio/mp3-cosy/3e14f73d.mp3"
   },
   "3e7fd6bd": {
-    "vits": "audio/mp3/3e7fd6bd.mp3"
+    "vits": "audio/mp3/3e7fd6bd.mp3",
+    "cosy": "audio/mp3-cosy/3e7fd6bd.mp3"
   },
   "3e84b2cc": {
-    "vits": "audio/mp3/3e84b2cc.mp3"
+    "vits": "audio/mp3/3e84b2cc.mp3",
+    "cosy": "audio/mp3-cosy/3e84b2cc.mp3"
   },
   "40c2fec3": {
-    "vits": "audio/mp3/40c2fec3.mp3"
+    "vits": "audio/mp3/40c2fec3.mp3",
+    "cosy": "audio/mp3-cosy/40c2fec3.mp3"
   },
   "41e4f58a": {
-    "vits": "audio/mp3/41e4f58a.mp3"
+    "vits": "audio/mp3/41e4f58a.mp3",
+    "cosy": "audio/mp3-cosy/41e4f58a.mp3"
   },
   "43573a17": {
-    "vits": "audio/mp3/43573a17.mp3"
+    "vits": "audio/mp3/43573a17.mp3",
+    "cosy": "audio/mp3-cosy/43573a17.mp3"
   },
   "462e8b69": {
-    "vits": "audio/mp3/462e8b69.mp3"
+    "vits": "audio/mp3/462e8b69.mp3",
+    "cosy": "audio/mp3-cosy/462e8b69.mp3"
   },
   "482aad2a": {
-    "vits": "audio/mp3/482aad2a.mp3"
+    "vits": "audio/mp3/482aad2a.mp3",
+    "cosy": "audio/mp3-cosy/482aad2a.mp3"
   },
   "4834d26b": {
-    "vits": "audio/mp3/4834d26b.mp3"
+    "vits": "audio/mp3/4834d26b.mp3",
+    "cosy": "audio/mp3-cosy/4834d26b.mp3"
   },
   "484ca7ce": {
-    "vits": "audio/mp3/484ca7ce.mp3"
+    "vits": "audio/mp3/484ca7ce.mp3",
+    "cosy": "audio/mp3-cosy/484ca7ce.mp3"
   },
   "4bffa677": {
-    "vits": "audio/mp3/4bffa677.mp3"
+    "vits": "audio/mp3/4bffa677.mp3",
+    "cosy": "audio/mp3-cosy/4bffa677.mp3"
   },
   "4df16f5d": {
-    "vits": "audio/mp3/4df16f5d.mp3"
+    "vits": "audio/mp3/4df16f5d.mp3",
+    "cosy": "audio/mp3-cosy/4df16f5d.mp3"
   },
   "4efaf430": {
-    "vits": "audio/mp3/4efaf430.mp3"
+    "vits": "audio/mp3/4efaf430.mp3",
+    "cosy": "audio/mp3-cosy/4efaf430.mp3"
   },
   "501405d7": {
-    "vits": "audio/mp3/501405d7.mp3"
+    "vits": "audio/mp3/501405d7.mp3",
+    "cosy": "audio/mp3-cosy/501405d7.mp3"
   },
   "5024e061": {
-    "vits": "audio/mp3/5024e061.mp3"
+    "vits": "audio/mp3/5024e061.mp3",
+    "cosy": "audio/mp3-cosy/5024e061.mp3"
   },
   "50a786b6": {
-    "vits": "audio/mp3/50a786b6.mp3"
+    "vits": "audio/mp3/50a786b6.mp3",
+    "cosy": "audio/mp3-cosy/50a786b6.mp3"
   },
   "5158a5f3": {
-    "vits": "audio/mp3/5158a5f3.mp3"
+    "vits": "audio/mp3/5158a5f3.mp3",
+    "cosy": "audio/mp3-cosy/5158a5f3.mp3"
   },
   "5232342c": {
-    "vits": "audio/mp3/5232342c.mp3"
+    "vits": "audio/mp3/5232342c.mp3",
+    "cosy": "audio/mp3-cosy/5232342c.mp3"
   },
   "541d5eac": {
-    "vits": "audio/mp3/541d5eac.mp3"
+    "vits": "audio/mp3/541d5eac.mp3",
+    "cosy": "audio/mp3-cosy/541d5eac.mp3"
   },
   "56c63243": {
-    "vits": "audio/mp3/56c63243.mp3"
+    "vits": "audio/mp3/56c63243.mp3",
+    "cosy": "audio/mp3-cosy/56c63243.mp3"
   },
   "5971ed54": {
-    "vits": "audio/mp3/5971ed54.mp3"
+    "vits": "audio/mp3/5971ed54.mp3",
+    "cosy": "audio/mp3-cosy/5971ed54.mp3"
   },
   "5b2e2aa2": {
-    "vits": "audio/mp3/5b2e2aa2.mp3"
+    "vits": "audio/mp3/5b2e2aa2.mp3",
+    "cosy": "audio/mp3-cosy/5b2e2aa2.mp3"
   },
   "5dd0e1e8": {
-    "vits": "audio/mp3/5dd0e1e8.mp3"
+    "vits": "audio/mp3/5dd0e1e8.mp3",
+    "cosy": "audio/mp3-cosy/5dd0e1e8.mp3"
   },
   "5df22391": {
-    "vits": "audio/mp3/5df22391.mp3"
+    "vits": "audio/mp3/5df22391.mp3",
+    "cosy": "audio/mp3-cosy/5df22391.mp3"
   },
   "5e83fa20": {
-    "vits": "audio/mp3/5e83fa20.mp3"
+    "vits": "audio/mp3/5e83fa20.mp3",
+    "cosy": "audio/mp3-cosy/5e83fa20.mp3"
   },
   "5e8dcd6c": {
-    "vits": "audio/mp3/5e8dcd6c.mp3"
+    "vits": "audio/mp3/5e8dcd6c.mp3",
+    "cosy": "audio/mp3-cosy/5e8dcd6c.mp3"
   },
   "5f608af4": {
-    "vits": "audio/mp3/5f608af4.mp3"
+    "vits": "audio/mp3/5f608af4.mp3",
+    "cosy": "audio/mp3-cosy/5f608af4.mp3"
   },
   "6040bb41": {
-    "vits": "audio/mp3/6040bb41.mp3"
+    "vits": "audio/mp3/6040bb41.mp3",
+    "cosy": "audio/mp3-cosy/6040bb41.mp3"
   },
   "62b851f9": {
-    "vits": "audio/mp3/62b851f9.mp3"
+    "vits": "audio/mp3/62b851f9.mp3",
+    "cosy": "audio/mp3-cosy/62b851f9.mp3"
   },
   "62fd5e64": {
-    "vits": "audio/mp3/62fd5e64.mp3"
+    "vits": "audio/mp3/62fd5e64.mp3",
+    "cosy": "audio/mp3-cosy/62fd5e64.mp3"
   },
   "636845af": {
-    "vits": "audio/mp3/636845af.mp3"
+    "vits": "audio/mp3/636845af.mp3",
+    "cosy": "audio/mp3-cosy/636845af.mp3"
   },
   "63f19297": {
-    "vits": "audio/mp3/63f19297.mp3"
+    "vits": "audio/mp3/63f19297.mp3",
+    "cosy": "audio/mp3-cosy/63f19297.mp3"
   },
   "640d10f3": {
-    "vits": "audio/mp3/640d10f3.mp3"
+    "vits": "audio/mp3/640d10f3.mp3",
+    "cosy": "audio/mp3-cosy/640d10f3.mp3"
   },
   "65ffaba6": {
-    "vits": "audio/mp3/65ffaba6.mp3"
+    "vits": "audio/mp3/65ffaba6.mp3",
+    "cosy": "audio/mp3-cosy/65ffaba6.mp3"
   },
   "6647d6b0": {
-    "vits": "audio/mp3/6647d6b0.mp3"
+    "vits": "audio/mp3/6647d6b0.mp3",
+    "cosy": "audio/mp3-cosy/6647d6b0.mp3"
   },
   "668820bf": {
-    "vits": "audio/mp3/668820bf.mp3"
+    "vits": "audio/mp3/668820bf.mp3",
+    "cosy": "audio/mp3-cosy/668820bf.mp3"
   },
   "66d038d1": {
-    "vits": "audio/mp3/66d038d1.mp3"
+    "vits": "audio/mp3/66d038d1.mp3",
+    "cosy": "audio/mp3-cosy/66d038d1.mp3"
   },
   "67ff21b4": {
-    "vits": "audio/mp3/67ff21b4.mp3"
+    "vits": "audio/mp3/67ff21b4.mp3",
+    "cosy": "audio/mp3-cosy/67ff21b4.mp3"
   },
   "680e83d5": {
-    "vits": "audio/mp3/680e83d5.mp3"
+    "vits": "audio/mp3/680e83d5.mp3",
+    "cosy": "audio/mp3-cosy/680e83d5.mp3"
   },
   "697ec6ce": {
-    "vits": "audio/mp3/697ec6ce.mp3"
+    "vits": "audio/mp3/697ec6ce.mp3",
+    "cosy": "audio/mp3-cosy/697ec6ce.mp3"
   },
   "6987f4ed": {
-    "vits": "audio/mp3/6987f4ed.mp3"
+    "vits": "audio/mp3/6987f4ed.mp3",
+    "cosy": "audio/mp3-cosy/6987f4ed.mp3"
   },
   "6b9b6f42": {
-    "vits": "audio/mp3/6b9b6f42.mp3"
+    "vits": "audio/mp3/6b9b6f42.mp3",
+    "cosy": "audio/mp3-cosy/6b9b6f42.mp3"
   },
   "6f6a13d9": {
-    "vits": "audio/mp3/6f6a13d9.mp3"
+    "vits": "audio/mp3/6f6a13d9.mp3",
+    "cosy": "audio/mp3-cosy/6f6a13d9.mp3"
   },
   "7118db29": {
-    "vits": "audio/mp3/7118db29.mp3"
+    "vits": "audio/mp3/7118db29.mp3",
+    "cosy": "audio/mp3-cosy/7118db29.mp3"
   },
   "71753fab": {
-    "vits": "audio/mp3/71753fab.mp3"
+    "vits": "audio/mp3/71753fab.mp3",
+    "cosy": "audio/mp3-cosy/71753fab.mp3"
   },
   "71b1241a": {
-    "vits": "audio/mp3/71b1241a.mp3"
+    "vits": "audio/mp3/71b1241a.mp3",
+    "cosy": "audio/mp3-cosy/71b1241a.mp3"
   },
   "731240ea": {
-    "vits": "audio/mp3/731240ea.mp3"
+    "vits": "audio/mp3/731240ea.mp3",
+    "cosy": "audio/mp3-cosy/731240ea.mp3"
   },
   "73bfd5af": {
-    "vits": "audio/mp3/73bfd5af.mp3"
+    "vits": "audio/mp3/73bfd5af.mp3",
+    "cosy": "audio/mp3-cosy/73bfd5af.mp3"
   },
   "741da97b": {
-    "vits": "audio/mp3/741da97b.mp3"
+    "vits": "audio/mp3/741da97b.mp3",
+    "cosy": "audio/mp3-cosy/741da97b.mp3"
   },
   "74a079c4": {
-    "vits": "audio/mp3/74a079c4.mp3"
+    "vits": "audio/mp3/74a079c4.mp3",
+    "cosy": "audio/mp3-cosy/74a079c4.mp3"
   },
   "74e012ad": {
-    "vits": "audio/mp3/74e012ad.mp3"
+    "vits": "audio/mp3/74e012ad.mp3",
+    "cosy": "audio/mp3-cosy/74e012ad.mp3"
   },
   "76c03649": {
-    "vits": "audio/mp3/76c03649.mp3"
+    "vits": "audio/mp3/76c03649.mp3",
+    "cosy": "audio/mp3-cosy/76c03649.mp3"
   },
   "7950dc7a": {
-    "vits": "audio/mp3/7950dc7a.mp3"
+    "vits": "audio/mp3/7950dc7a.mp3",
+    "cosy": "audio/mp3-cosy/7950dc7a.mp3"
   },
   "7a969b79": {
-    "vits": "audio/mp3/7a969b79.mp3"
+    "vits": "audio/mp3/7a969b79.mp3",
+    "cosy": "audio/mp3-cosy/7a969b79.mp3"
   },
   "7bf32726": {
-    "vits": "audio/mp3/7bf32726.mp3"
+    "vits": "audio/mp3/7bf32726.mp3",
+    "cosy": "audio/mp3-cosy/7bf32726.mp3"
   },
   "7d2555eb": {
-    "vits": "audio/mp3/7d2555eb.mp3"
+    "vits": "audio/mp3/7d2555eb.mp3",
+    "cosy": "audio/mp3-cosy/7d2555eb.mp3"
   },
   "7e656700": {
-    "vits": "audio/mp3/7e656700.mp3"
+    "vits": "audio/mp3/7e656700.mp3",
+    "cosy": "audio/mp3-cosy/7e656700.mp3"
   },
   "7f56eb08": {
-    "vits": "audio/mp3/7f56eb08.mp3"
+    "vits": "audio/mp3/7f56eb08.mp3",
+    "cosy": "audio/mp3-cosy/7f56eb08.mp3"
   },
   "888a7958": {
-    "vits": "audio/mp3/888a7958.mp3"
+    "vits": "audio/mp3/888a7958.mp3",
+    "cosy": "audio/mp3-cosy/888a7958.mp3"
   },
   "8a8a8f15": {
-    "vits": "audio/mp3/8a8a8f15.mp3"
+    "vits": "audio/mp3/8a8a8f15.mp3",
+    "cosy": "audio/mp3-cosy/8a8a8f15.mp3"
   },
   "8bd5380a": {
-    "vits": "audio/mp3/8bd5380a.mp3"
+    "vits": "audio/mp3/8bd5380a.mp3",
+    "cosy": "audio/mp3-cosy/8bd5380a.mp3"
   },
   "8c1ec32a": {
-    "vits": "audio/mp3/8c1ec32a.mp3"
+    "vits": "audio/mp3/8c1ec32a.mp3",
+    "cosy": "audio/mp3-cosy/8c1ec32a.mp3"
   },
   "8ef498c4": {
-    "vits": "audio/mp3/8ef498c4.mp3"
+    "vits": "audio/mp3/8ef498c4.mp3",
+    "cosy": "audio/mp3-cosy/8ef498c4.mp3"
   },
   "8f2a5ae5": {
-    "vits": "audio/mp3/8f2a5ae5.mp3"
+    "vits": "audio/mp3/8f2a5ae5.mp3",
+    "cosy": "audio/mp3-cosy/8f2a5ae5.mp3"
   },
   "906c76a0": {
-    "vits": "audio/mp3/906c76a0.mp3"
+    "vits": "audio/mp3/906c76a0.mp3",
+    "cosy": "audio/mp3-cosy/906c76a0.mp3"
   },
   "909567b3": {
-    "vits": "audio/mp3/909567b3.mp3"
+    "vits": "audio/mp3/909567b3.mp3",
+    "cosy": "audio/mp3-cosy/909567b3.mp3"
   },
   "90ceb364": {
-    "vits": "audio/mp3/90ceb364.mp3"
+    "vits": "audio/mp3/90ceb364.mp3",
+    "cosy": "audio/mp3-cosy/90ceb364.mp3"
   },
   "91558cc8": {
-    "vits": "audio/mp3/91558cc8.mp3"
+    "vits": "audio/mp3/91558cc8.mp3",
+    "cosy": "audio/mp3-cosy/91558cc8.mp3"
   },
   "917bff62": {
-    "vits": "audio/mp3/917bff62.mp3"
+    "vits": "audio/mp3/917bff62.mp3",
+    "cosy": "audio/mp3-cosy/917bff62.mp3"
   },
   "929e64b2": {
-    "vits": "audio/mp3/929e64b2.mp3"
+    "vits": "audio/mp3/929e64b2.mp3",
+    "cosy": "audio/mp3-cosy/929e64b2.mp3"
   },
   "9425fc8b": {
-    "vits": "audio/mp3/9425fc8b.mp3"
+    "vits": "audio/mp3/9425fc8b.mp3",
+    "cosy": "audio/mp3-cosy/9425fc8b.mp3"
   },
   "9615245d": {
-    "vits": "audio/mp3/9615245d.mp3"
+    "vits": "audio/mp3/9615245d.mp3",
+    "cosy": "audio/mp3-cosy/9615245d.mp3"
   },
   "96822c17": {
-    "vits": "audio/mp3/96822c17.mp3"
+    "vits": "audio/mp3/96822c17.mp3",
+    "cosy": "audio/mp3-cosy/96822c17.mp3"
   },
   "96b1b037": {
-    "vits": "audio/mp3/96b1b037.mp3"
+    "vits": "audio/mp3/96b1b037.mp3",
+    "cosy": "audio/mp3-cosy/96b1b037.mp3"
   },
   "971096d7": {
-    "vits": "audio/mp3/971096d7.mp3"
+    "vits": "audio/mp3/971096d7.mp3",
+    "cosy": "audio/mp3-cosy/971096d7.mp3"
   },
   "9af7fad0": {
-    "vits": "audio/mp3/9af7fad0.mp3"
+    "vits": "audio/mp3/9af7fad0.mp3",
+    "cosy": "audio/mp3-cosy/9af7fad0.mp3"
   },
   "9c958fac": {
-    "vits": "audio/mp3/9c958fac.mp3"
+    "vits": "audio/mp3/9c958fac.mp3",
+    "cosy": "audio/mp3-cosy/9c958fac.mp3"
   },
   "9cbb7d97": {
-    "vits": "audio/mp3/9cbb7d97.mp3"
+    "vits": "audio/mp3/9cbb7d97.mp3",
+    "cosy": "audio/mp3-cosy/9cbb7d97.mp3"
   },
   "9d9d3a5b": {
-    "vits": "audio/mp3/9d9d3a5b.mp3"
+    "vits": "audio/mp3/9d9d3a5b.mp3",
+    "cosy": "audio/mp3-cosy/9d9d3a5b.mp3"
   },
   "9db51183": {
-    "vits": "audio/mp3/9db51183.mp3"
+    "vits": "audio/mp3/9db51183.mp3",
+    "cosy": "audio/mp3-cosy/9db51183.mp3"
   },
   "9dc148d2": {
-    "vits": "audio/mp3/9dc148d2.mp3"
+    "vits": "audio/mp3/9dc148d2.mp3",
+    "cosy": "audio/mp3-cosy/9dc148d2.mp3"
   },
   "9f033ec4": {
-    "vits": "audio/mp3/9f033ec4.mp3"
+    "vits": "audio/mp3/9f033ec4.mp3",
+    "cosy": "audio/mp3-cosy/9f033ec4.mp3"
   },
   "9f04332a": {
-    "vits": "audio/mp3/9f04332a.mp3"
+    "vits": "audio/mp3/9f04332a.mp3",
+    "cosy": "audio/mp3-cosy/9f04332a.mp3"
   },
   "9f561c57": {
-    "vits": "audio/mp3/9f561c57.mp3"
+    "vits": "audio/mp3/9f561c57.mp3",
+    "cosy": "audio/mp3-cosy/9f561c57.mp3"
   },
   "a01b8b93": {
-    "vits": "audio/mp3/a01b8b93.mp3"
+    "vits": "audio/mp3/a01b8b93.mp3",
+    "cosy": "audio/mp3-cosy/a01b8b93.mp3"
   },
   "a135e590": {
-    "vits": "audio/mp3/a135e590.mp3"
+    "vits": "audio/mp3/a135e590.mp3",
+    "cosy": "audio/mp3-cosy/a135e590.mp3"
   },
   "a3eb750c": {
-    "vits": "audio/mp3/a3eb750c.mp3"
+    "vits": "audio/mp3/a3eb750c.mp3",
+    "cosy": "audio/mp3-cosy/a3eb750c.mp3"
   },
   "a75e72cb": {
-    "vits": "audio/mp3/a75e72cb.mp3"
+    "vits": "audio/mp3/a75e72cb.mp3",
+    "cosy": "audio/mp3-cosy/a75e72cb.mp3"
   },
   "a940a9d6": {
-    "vits": "audio/mp3/a940a9d6.mp3"
+    "vits": "audio/mp3/a940a9d6.mp3",
+    "cosy": "audio/mp3-cosy/a940a9d6.mp3"
   },
   "a9c1e099": {
-    "vits": "audio/mp3/a9c1e099.mp3"
+    "vits": "audio/mp3/a9c1e099.mp3",
+    "cosy": "audio/mp3-cosy/a9c1e099.mp3"
   },
   "ad279a20": {
-    "vits": "audio/mp3/ad279a20.mp3"
+    "vits": "audio/mp3/ad279a20.mp3",
+    "cosy": "audio/mp3-cosy/ad279a20.mp3"
   },
   "b0145300": {
-    "vits": "audio/mp3/b0145300.mp3"
+    "vits": "audio/mp3/b0145300.mp3",
+    "cosy": "audio/mp3-cosy/b0145300.mp3"
   },
   "b06d0c51": {
-    "vits": "audio/mp3/b06d0c51.mp3"
+    "vits": "audio/mp3/b06d0c51.mp3",
+    "cosy": "audio/mp3-cosy/b06d0c51.mp3"
   },
   "b10d0d61": {
-    "vits": "audio/mp3/b10d0d61.mp3"
+    "vits": "audio/mp3/b10d0d61.mp3",
+    "cosy": "audio/mp3-cosy/b10d0d61.mp3"
   },
   "b137946c": {
-    "vits": "audio/mp3/b137946c.mp3"
+    "vits": "audio/mp3/b137946c.mp3",
+    "cosy": "audio/mp3-cosy/b137946c.mp3"
   },
   "b1e0f8da": {
-    "vits": "audio/mp3/b1e0f8da.mp3"
+    "vits": "audio/mp3/b1e0f8da.mp3",
+    "cosy": "audio/mp3-cosy/b1e0f8da.mp3"
   },
   "b304e5e1": {
-    "vits": "audio/mp3/b304e5e1.mp3"
+    "vits": "audio/mp3/b304e5e1.mp3",
+    "cosy": "audio/mp3-cosy/b304e5e1.mp3"
   },
   "b456d89c": {
-    "vits": "audio/mp3/b456d89c.mp3"
+    "vits": "audio/mp3/b456d89c.mp3",
+    "cosy": "audio/mp3-cosy/b456d89c.mp3"
   },
   "b96c3303": {
-    "vits": "audio/mp3/b96c3303.mp3"
+    "vits": "audio/mp3/b96c3303.mp3",
+    "cosy": "audio/mp3-cosy/b96c3303.mp3"
   },
   "ba505d42": {
-    "vits": "audio/mp3/ba505d42.mp3"
+    "vits": "audio/mp3/ba505d42.mp3",
+    "cosy": "audio/mp3-cosy/ba505d42.mp3"
   },
   "bb478fa3": {
-    "vits": "audio/mp3/bb478fa3.mp3"
+    "vits": "audio/mp3/bb478fa3.mp3",
+    "cosy": "audio/mp3-cosy/bb478fa3.mp3"
   },
   "bb4bbf9b": {
-    "vits": "audio/mp3/bb4bbf9b.mp3"
+    "vits": "audio/mp3/bb4bbf9b.mp3",
+    "cosy": "audio/mp3-cosy/bb4bbf9b.mp3"
   },
   "bc5a1587": {
-    "vits": "audio/mp3/bc5a1587.mp3"
+    "vits": "audio/mp3/bc5a1587.mp3",
+    "cosy": "audio/mp3-cosy/bc5a1587.mp3"
   },
   "bd0213b7": {
-    "vits": "audio/mp3/bd0213b7.mp3"
+    "vits": "audio/mp3/bd0213b7.mp3",
+    "cosy": "audio/mp3-cosy/bd0213b7.mp3"
   },
   "be164e3f": {
-    "vits": "audio/mp3/be164e3f.mp3"
+    "vits": "audio/mp3/be164e3f.mp3",
+    "cosy": "audio/mp3-cosy/be164e3f.mp3"
   },
   "be65cfe9": {
-    "vits": "audio/mp3/be65cfe9.mp3"
+    "vits": "audio/mp3/be65cfe9.mp3",
+    "cosy": "audio/mp3-cosy/be65cfe9.mp3"
   },
   "c163efcc": {
-    "vits": "audio/mp3/c163efcc.mp3"
+    "vits": "audio/mp3/c163efcc.mp3",
+    "cosy": "audio/mp3-cosy/c163efcc.mp3"
   },
   "c24a0d83": {
-    "vits": "audio/mp3/c24a0d83.mp3"
+    "vits": "audio/mp3/c24a0d83.mp3",
+    "cosy": "audio/mp3-cosy/c24a0d83.mp3"
   },
   "c282abcb": {
-    "vits": "audio/mp3/c282abcb.mp3"
+    "vits": "audio/mp3/c282abcb.mp3",
+    "cosy": "audio/mp3-cosy/c282abcb.mp3"
   },
   "c37661f4": {
-    "vits": "audio/mp3/c37661f4.mp3"
+    "vits": "audio/mp3/c37661f4.mp3",
+    "cosy": "audio/mp3-cosy/c37661f4.mp3"
   },
   "c4717a32": {
-    "vits": "audio/mp3/c4717a32.mp3"
+    "vits": "audio/mp3/c4717a32.mp3",
+    "cosy": "audio/mp3-cosy/c4717a32.mp3"
   },
   "c74817c6": {
-    "vits": "audio/mp3/c74817c6.mp3"
+    "vits": "audio/mp3/c74817c6.mp3",
+    "cosy": "audio/mp3-cosy/c74817c6.mp3"
   },
   "c968bd2a": {
-    "vits": "audio/mp3/c968bd2a.mp3"
+    "vits": "audio/mp3/c968bd2a.mp3",
+    "cosy": "audio/mp3-cosy/c968bd2a.mp3"
   },
   "ca7e890a": {
-    "vits": "audio/mp3/ca7e890a.mp3"
+    "vits": "audio/mp3/ca7e890a.mp3",
+    "cosy": "audio/mp3-cosy/ca7e890a.mp3"
   },
   "caa6c052": {
-    "vits": "audio/mp3/caa6c052.mp3"
+    "vits": "audio/mp3/caa6c052.mp3",
+    "cosy": "audio/mp3-cosy/caa6c052.mp3"
   },
   "cb88fe52": {
-    "vits": "audio/mp3/cb88fe52.mp3"
+    "vits": "audio/mp3/cb88fe52.mp3",
+    "cosy": "audio/mp3-cosy/cb88fe52.mp3"
   },
   "cce68b2b": {
-    "vits": "audio/mp3/cce68b2b.mp3"
+    "vits": "audio/mp3/cce68b2b.mp3",
+    "cosy": "audio/mp3-cosy/cce68b2b.mp3"
   },
   "cd2c198b": {
-    "vits": "audio/mp3/cd2c198b.mp3"
+    "vits": "audio/mp3/cd2c198b.mp3",
+    "cosy": "audio/mp3-cosy/cd2c198b.mp3"
   },
   "cd2ed80d": {
-    "vits": "audio/mp3/cd2ed80d.mp3"
+    "vits": "audio/mp3/cd2ed80d.mp3",
+    "cosy": "audio/mp3-cosy/cd2ed80d.mp3"
   },
   "cd9350b8": {
-    "vits": "audio/mp3/cd9350b8.mp3"
+    "vits": "audio/mp3/cd9350b8.mp3",
+    "cosy": "audio/mp3-cosy/cd9350b8.mp3"
   },
   "ce29e8f3": {
-    "vits": "audio/mp3/ce29e8f3.mp3"
+    "vits": "audio/mp3/ce29e8f3.mp3",
+    "cosy": "audio/mp3-cosy/ce29e8f3.mp3"
   },
   "cf69fcad": {
-    "vits": "audio/mp3/cf69fcad.mp3"
+    "vits": "audio/mp3/cf69fcad.mp3",
+    "cosy": "audio/mp3-cosy/cf69fcad.mp3"
   },
   "d06daa18": {
-    "vits": "audio/mp3/d06daa18.mp3"
+    "vits": "audio/mp3/d06daa18.mp3",
+    "cosy": "audio/mp3-cosy/d06daa18.mp3"
   },
   "d15e77f4": {
-    "vits": "audio/mp3/d15e77f4.mp3"
+    "vits": "audio/mp3/d15e77f4.mp3",
+    "cosy": "audio/mp3-cosy/d15e77f4.mp3"
   },
   "d27fc9a6": {
-    "vits": "audio/mp3/d27fc9a6.mp3"
+    "vits": "audio/mp3/d27fc9a6.mp3",
+    "cosy": "audio/mp3-cosy/d27fc9a6.mp3"
   },
   "d29a7a85": {
-    "vits": "audio/mp3/d29a7a85.mp3"
+    "vits": "audio/mp3/d29a7a85.mp3",
+    "cosy": "audio/mp3-cosy/d29a7a85.mp3"
   },
   "d2d9805b": {
-    "vits": "audio/mp3/d2d9805b.mp3"
+    "vits": "audio/mp3/d2d9805b.mp3",
+    "cosy": "audio/mp3-cosy/d2d9805b.mp3"
   },
   "d43044fe": {
-    "vits": "audio/mp3/d43044fe.mp3"
+    "vits": "audio/mp3/d43044fe.mp3",
+    "cosy": "audio/mp3-cosy/d43044fe.mp3"
   },
   "d565cba3": {
-    "vits": "audio/mp3/d565cba3.mp3"
+    "vits": "audio/mp3/d565cba3.mp3",
+    "cosy": "audio/mp3-cosy/d565cba3.mp3"
   },
   "d595f210": {
-    "vits": "audio/mp3/d595f210.mp3"
+    "vits": "audio/mp3/d595f210.mp3",
+    "cosy": "audio/mp3-cosy/d595f210.mp3"
   },
   "d5a446e5": {
-    "vits": "audio/mp3/d5a446e5.mp3"
+    "vits": "audio/mp3/d5a446e5.mp3",
+    "cosy": "audio/mp3-cosy/d5a446e5.mp3"
   },
   "d644eaa1": {
-    "vits": "audio/mp3/d644eaa1.mp3"
+    "vits": "audio/mp3/d644eaa1.mp3",
+    "cosy": "audio/mp3-cosy/d644eaa1.mp3"
   },
   "d8372b15": {
-    "vits": "audio/mp3/d8372b15.mp3"
+    "vits": "audio/mp3/d8372b15.mp3",
+    "cosy": "audio/mp3-cosy/d8372b15.mp3"
   },
   "d90c7198": {
-    "vits": "audio/mp3/d90c7198.mp3"
+    "vits": "audio/mp3/d90c7198.mp3",
+    "cosy": "audio/mp3-cosy/d90c7198.mp3"
   },
   "d92eed88": {
-    "vits": "audio/mp3/d92eed88.mp3"
+    "vits": "audio/mp3/d92eed88.mp3",
+    "cosy": "audio/mp3-cosy/d92eed88.mp3"
   },
   "dc2008e1": {
-    "vits": "audio/mp3/dc2008e1.mp3"
+    "vits": "audio/mp3/dc2008e1.mp3",
+    "cosy": "audio/mp3-cosy/dc2008e1.mp3"
   },
   "dc55df3d": {
-    "vits": "audio/mp3/dc55df3d.mp3"
+    "vits": "audio/mp3/dc55df3d.mp3",
+    "cosy": "audio/mp3-cosy/dc55df3d.mp3"
   },
   "df9907f6": {
-    "vits": "audio/mp3/df9907f6.mp3"
+    "vits": "audio/mp3/df9907f6.mp3",
+    "cosy": "audio/mp3-cosy/df9907f6.mp3"
   },
   "dfe4b157": {
-    "vits": "audio/mp3/dfe4b157.mp3"
+    "vits": "audio/mp3/dfe4b157.mp3",
+    "cosy": "audio/mp3-cosy/dfe4b157.mp3"
   },
   "e1741850": {
-    "vits": "audio/mp3/e1741850.mp3"
+    "vits": "audio/mp3/e1741850.mp3",
+    "cosy": "audio/mp3-cosy/e1741850.mp3"
   },
   "e1e3328b": {
-    "vits": "audio/mp3/e1e3328b.mp3"
+    "vits": "audio/mp3/e1e3328b.mp3",
+    "cosy": "audio/mp3-cosy/e1e3328b.mp3"
   },
   "e4c3fc09": {
-    "vits": "audio/mp3/e4c3fc09.mp3"
+    "vits": "audio/mp3/e4c3fc09.mp3",
+    "cosy": "audio/mp3-cosy/e4c3fc09.mp3"
   },
   "e58a5c8b": {
-    "vits": "audio/mp3/e58a5c8b.mp3"
+    "vits": "audio/mp3/e58a5c8b.mp3",
+    "cosy": "audio/mp3-cosy/e58a5c8b.mp3"
   },
   "e6c2fc7a": {
-    "vits": "audio/mp3/e6c2fc7a.mp3"
+    "vits": "audio/mp3/e6c2fc7a.mp3",
+    "cosy": "audio/mp3-cosy/e6c2fc7a.mp3"
   },
   "e97f44cd": {
-    "vits": "audio/mp3/e97f44cd.mp3"
+    "vits": "audio/mp3/e97f44cd.mp3",
+    "cosy": "audio/mp3-cosy/e97f44cd.mp3"
   },
   "ea84d093": {
-    "vits": "audio/mp3/ea84d093.mp3"
+    "vits": "audio/mp3/ea84d093.mp3",
+    "cosy": "audio/mp3-cosy/ea84d093.mp3"
   },
   "ed0286c8": {
-    "vits": "audio/mp3/ed0286c8.mp3"
+    "vits": "audio/mp3/ed0286c8.mp3",
+    "cosy": "audio/mp3-cosy/ed0286c8.mp3"
   },
   "ed90cea0": {
-    "vits": "audio/mp3/ed90cea0.mp3"
+    "vits": "audio/mp3/ed90cea0.mp3",
+    "cosy": "audio/mp3-cosy/ed90cea0.mp3"
   },
   "eea21b0e": {
-    "vits": "audio/mp3/eea21b0e.mp3"
+    "vits": "audio/mp3/eea21b0e.mp3",
+    "cosy": "audio/mp3-cosy/eea21b0e.mp3"
   },
   "efb784d0": {
-    "vits": "audio/mp3/efb784d0.mp3"
+    "vits": "audio/mp3/efb784d0.mp3",
+    "cosy": "audio/mp3-cosy/efb784d0.mp3"
   },
   "f0383d30": {
-    "vits": "audio/mp3/f0383d30.mp3"
+    "vits": "audio/mp3/f0383d30.mp3",
+    "cosy": "audio/mp3-cosy/f0383d30.mp3"
   },
   "f0aefcab": {
-    "vits": "audio/mp3/f0aefcab.mp3"
+    "vits": "audio/mp3/f0aefcab.mp3",
+    "cosy": "audio/mp3-cosy/f0aefcab.mp3"
   },
   "f0bb53e1": {
-    "vits": "audio/mp3/f0bb53e1.mp3"
+    "vits": "audio/mp3/f0bb53e1.mp3",
+    "cosy": "audio/mp3-cosy/f0bb53e1.mp3"
   },
   "f1f5c609": {
-    "vits": "audio/mp3/f1f5c609.mp3"
+    "vits": "audio/mp3/f1f5c609.mp3",
+    "cosy": "audio/mp3-cosy/f1f5c609.mp3"
   },
   "f796a20f": {
-    "vits": "audio/mp3/f796a20f.mp3"
+    "vits": "audio/mp3/f796a20f.mp3",
+    "cosy": "audio/mp3-cosy/f796a20f.mp3"
   },
   "f80e832b": {
-    "vits": "audio/mp3/f80e832b.mp3"
+    "vits": "audio/mp3/f80e832b.mp3",
+    "cosy": "audio/mp3-cosy/f80e832b.mp3"
   },
   "f926f852": {
-    "vits": "audio/mp3/f926f852.mp3"
+    "vits": "audio/mp3/f926f852.mp3",
+    "cosy": "audio/mp3-cosy/f926f852.mp3"
   },
   "f9d2a525": {
-    "vits": "audio/mp3/f9d2a525.mp3"
+    "vits": "audio/mp3/f9d2a525.mp3",
+    "cosy": "audio/mp3-cosy/f9d2a525.mp3"
   },
   "fe47c877": {
-    "vits": "audio/mp3/fe47c877.mp3"
+    "vits": "audio/mp3/fe47c877.mp3",
+    "cosy": "audio/mp3-cosy/fe47c877.mp3"
   },
   "fe72422e": {
-    "vits": "audio/mp3/fe72422e.mp3"
+    "vits": "audio/mp3/fe72422e.mp3",
+    "cosy": "audio/mp3-cosy/fe72422e.mp3"
   }
 }

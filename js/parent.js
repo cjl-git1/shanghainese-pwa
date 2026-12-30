@@ -143,32 +143,33 @@ export function mountParent(root, { onBack, speak }) {
         <h2>用哪套上海话语音</h2>
         <div class="row">
           <div class="seg" id="voiceSeg">
-            <button data-v="vits" class="${settings.voice === "vits" ? "on" : ""}">VITS（轻量）</button>
-            <button data-v="cosy" class="${settings.voice === "cosy" ? "on" : ""}">CosyVoice（高保真）</button>
+            <button data-v="cosy" class="${settings.voice === "cosy" ? "on" : ""}">CosyVoice2-Wu（默认）</button>
+            <button data-v="vits" class="${settings.voice === "vits" ? "on" : ""}">VITS（备用）</button>
           </div>
         </div>
-        <p>本地音频覆盖：VITS <b>${nVits}/${total}</b> 句；CosyVoice <b>${nCosy}/${total}</b> 句。没有本地音频的句子会自动用浏览器的普通话语音代替。</p>
+        <p>本地音频覆盖：CosyVoice2-Wu <b>${nCosy}/${total}</b> 句；VITS（备用）<b>${nVits}/${total}</b> 句。某句缺所选音色时会先拿另一套本地音频顶上，两套都没有才用浏览器的普通话语音代替。</p>
         <div class="row">
           <button class="small-btn primary" id="testVoice">🔊 试听：侬好，我是阿宝！</button>
         </div>
-        <p class="hint">生成 / 补齐音频（免费，本机离线跑）：<br>
-          <code>scripts\\tts_vits\\run.cmd</code>（VITS，约 160MB 模型，几分钟跑完）<br>
-          <code>scripts\\tts_cosy\\run.cmd</code>（CosyVoice2-Wu，约 4GB 模型，无独显时很慢，建议过夜）
+        <p class="hint">生成 / 补齐音频（免费，本机离线跑，详见 README）：<br>
+          <code>scripts\\tts_cosy\\run.cmd</code>（CosyVoice2-Wu，默认音色；无独显时每句约半分钟，可后台跑）<br>
+          <code>scripts\\tts_vits\\run.cmd</code>（VITS 备用音色，几分钟跑完）<br>
+          最后 <code>node scripts\\encode_mp3.mjs</code> 压 mp3、<code>npm run build</code> 重新打包。
         </p>
       </div>
       <div class="panel">
         <h2>说明</h2>
-        <p>· 所有台词音频都是提前生成好、跟着网页一起发布的，App 运行时<b>不联网、不调任何付费接口</b>，手机装上主屏幕后断网也能玩。<br>
-        · 两个说话人：阿宝 / 囡囡用同一个偏高偏快的童声，大人角色用另一个声线。<br>
-        · 换台词后先运行 <code>node scripts/check_content.mjs</code>，再跑生成脚本。</p>
+        <p>· 所有台词音频都是提前生成好（CosyVoice2-Wu，mp3 48kbps）、跟着网页一起发布的，App 运行时<b>不联网、不调任何付费接口</b>，手机装上主屏幕后断网也能玩。<br>
+        · 音色区分：CosyVoice 用同一提示音，靠语速区分角色（囡囡偏快、阿宝略快、大人略慢）；VITS 备用音色同理。<br>
+        · 换台词后先运行 <code>node scripts/check_content.mjs</code>，再跑生成脚本，最后 <code>node scripts/encode_mp3.mjs</code> 与 <code>npm run build</code>。</p>
       </div>
     `;
     body.querySelectorAll("#voiceSeg button").forEach((b) => {
       b.addEventListener("click", async () => {
+        setSetting("voiceTouched", true);
         setSetting("voice", b.dataset.v);
         if (b.dataset.v === "cosy" && nCosy === 0) {
-          alert("还没有生成 CosyVoice 音频，先用 VITS 顶上。跑完 scripts\\tts_cosy\\run.cmd 后再切过来。");
-          setSetting("voice", "vits");
+          alert("本机还没有生成 CosyVoice 音频，会用 VITS / 浏览器语音顶上。跑完 scripts\\tts_cosy\\run.cmd 后再切过来。");
         }
         playerStopAll();
         renderVoice();

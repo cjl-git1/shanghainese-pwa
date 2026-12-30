@@ -5,7 +5,8 @@ const KEY = "shx.v1";
 const DEFAULTS = {
   stars: {}, // { sceneId: 1 }
   settings: {
-    voice: "vits", // vits | cosy
+    voice: "cosy", // cosy（CosyVoice2-Wu，默认）| vits（备用）
+    voiceTouched: false, // 家长手动切过音色后不再自动跟随默认值
     showZh: true,
     chatServer: "",
     chatEnabled: false,
@@ -16,10 +17,10 @@ function read() {
   try {
     const raw = JSON.parse(localStorage.getItem(KEY) || "null");
     if (raw && typeof raw === "object") {
-      return {
-        stars: { ...(raw.stars || {}) },
-        settings: { ...DEFAULTS.settings, ...(raw.settings || {}) },
-      };
+      const settings = { ...DEFAULTS.settings, ...(raw.settings || {}) };
+      // 老版本默认是 vits；家长没手动切换过的话，自动升级到新的默认 CosyVoice
+      if (!settings.voiceTouched) settings.voice = DEFAULTS.settings.voice;
+      return { stars: { ...(raw.stars || {}) }, settings };
     }
   } catch (e) {
     /* 损坏就重置 */

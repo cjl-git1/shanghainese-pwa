@@ -1,5 +1,5 @@
 @echo off
-rem 批量生成上海话 VITS 音频 -> 压 mp3 -> 更新单文件版 阿宝讲上海话.html
+rem 批量生成上海话 VITS 音频（备用音色）-> 压 mp3 -> 重新打包网页与单文件版
 cd /d "%~dp0..\.."
 if not exist ".venv-tts\Scripts\python.exe" (
   echo [1/5] 创建 Python 3.12 虚拟环境...
@@ -9,13 +9,9 @@ if not exist ".venv-tts\Scripts\python.exe" (
 )
 echo [3/5] 生成 wav 音频...
 ".venv-tts\Scripts\python.exe" "scripts\tts_vits\gen_vits.py" %*
-if exist "node_modules\@breezystack\lamejs" (
-  echo [4/5] 压成 mp3 ...
-  node "scripts\encode_mp3.mjs"
-) else (
-  echo [4/5] 跳过 mp3 压缩（先在项目根目录运行 npm install 即可启用）
-)
-if exist "scripts\build_single.mjs" (
-  echo [5/5] 更新单文件版 阿宝讲上海话.html ...
-  node "scripts\build_single.mjs"
-)
+if not exist "node_modules\@breezystack\lamejs" call npm install --no-audit --no-fund
+echo [4/5] 压成 mp3（48kbps）...
+node "scripts\encode_mp3.mjs"
+echo [5/5] 重新打包 app.bundle.js 与单文件版...
+node "scripts\build_web.mjs"
+node "scripts\build_single.mjs"

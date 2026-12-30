@@ -61,7 +61,10 @@ export async function clipUrl(voice, sh) {
   const key = lineKey(voice, sh.trim());
   const entry = m[key];
   if (!entry) return null;
-  return entry[provider()] || null;
+  // 所选音色缺失时，先用另一套已有音频顶上（cosy ↔ vits），都没有才退回浏览器普通话
+  const p = provider();
+  const other = p === "cosy" ? "vits" : "cosy";
+  return entry[p] || entry[other] || null;
 }
 
 // 播放一个 URL，返回 { ended:boolean }；被新播放打断则 ended=false
@@ -70,10 +73,10 @@ function playUrl(url) {
   stopSpeaking();
   return new Promise((resolve) => {
     let finished = false;
-    // 兜底：网络卡住 / 音频加载不出来时，最多等 10 秒就往下走，不让孩子干等
+    // 兜底：网络卡住 / 音频加载不出来时，最多等 8 秒就往下走，不让孩子干等
     const hard = setTimeout(() => {
       if (my === token) fin(false);
-    }, 10000);
+    }, 8000);
     const fin = (ended) => {
       if (finished) return;
       finished = true;
@@ -186,17 +189,20 @@ export function stopAll() {
   stop();
 }
 
-/** 预取若干句子（第 1 关等），让离线更稳 */
-export async function prefetch(entries, providerName) {
-  const m = await loadManifest();
+/**
+ * 逐句顺序预取（同一时间只有一个请求，不跟正在播的音频抢带宽）；
+ * 单个失败直接跳过，绝不抛错。data: 开头的（单文件版）不用取。
+ */
+export async function prefetch(entries) {
   for (const { voice, sh } of entries) {
-    const e = m[lineKey(voice, sh.trim())];
-    const rel = e && (e[providerName || provider()] || e.vits);
-    if (!rel) continue;
     try {
-      await fetch(rel, { cache: "force-cache" });
-    } catch (err) {
-      /* 忽略 */
+      const url = await clipUrl(voice, sh);
+      if (!url || url.startsWith("data:")) continue;
+      const abs = new URL(url, location.href).href;
+      if (abs === currentUrl) continue;
+      await fetch(abs, { cache: "force-cache" });
+    } catch (e) {
+      /* 预取失败无所谓，真到播的时候还会再取一次 */
     }
   }
 }

@@ -46,3 +46,17 @@ export function itemEntries(item) {
   add("abao", item.finale);
   return out;
 }
+/** 某一轮用到的所有 {voice, sh}：角色这句 + 两个选项（孩子说的 + 角色回应的）——按需预取用，避免一次抢几十个请求 */
+export function turnEntries(item, turnIdx) {
+  const turn = item.turns[turnIdx];
+  if (!turn) return [];
+  const pv = item.partner.voice || "adult";
+  const out = [];
+  const add = (voice, obj) => obj && obj.sh && out.push({ voice, sh: obj.sh });
+  add(pv, turn.say);
+  for (const c of turn.choices) {
+    add("child", c);
+    add(pv, c.reply);
+  }
+  return out;
+}

@@ -1,20 +1,10 @@
-/* 阿宝讲上海话 Service Worker —— 外壳 + 台词 + 音频全部离线可用 */
-const VERSION = "shx-v3";
+/* 阿宝讲上海话 Service Worker —— 外壳（3 个文件）+ 台词清单 + 音频全部离线可用 */
+const VERSION = "shx-v4";
 const SHELL = [
   "./",
   "./index.html",
   "./styles.css",
-  "./app.js",
-  "./js/keys.js",
-  "./js/store.js",
-  "./js/player.js",
-  "./js/recorder.js",
-  "./js/chat.js",
-  "./js/lines.js",
-  "./js/parent.js",
-  "./data/scenes.js",
-  "./data/chat.js",
-  "./data/ui.js",
+  "./app.bundle.js",
   "./audio/manifest.json",
   "./manifest.webmanifest",
   "./icons/icon.svg",
@@ -27,7 +17,10 @@ self.addEventListener("install", (event) => {
   event.waitUntil(
     caches
       .open(VERSION)
-      .then((cache) => cache.addAll(SHELL))
+      .then((cache) =>
+        // 逐个装：个别文件（比如某个图标）失败也不至于整个离线外壳装不上
+        Promise.all(SHELL.map((u) => cache.add(u).catch(() => {})))
+      )
       .then(() => self.skipWaiting())
   );
 });
@@ -47,7 +40,7 @@ self.addEventListener("fetch", (event) => {
   const url = new URL(req.url);
   if (url.origin !== self.location.origin) return;
 
-  // 音频（台词 wav）：缓存优先，第一次听过就离线可用
+  // 音频（台词 mp3）：缓存优先，听过一次就离线可用
   if (url.pathname.includes("/audio/") && !url.pathname.endsWith("manifest.json")) {
     event.respondWith(
       caches.match(req).then((hit) => {
@@ -64,7 +57,7 @@ self.addEventListener("fetch", (event) => {
     return;
   }
 
-  // 其余同源资源：先给缓存（快、离线可用），后台再更新
+  // 外壳（页面/样式/脚本/清单）：先给缓存（秒开、离线可用），后台再更新
   event.respondWith(
     caches.match(req).then((hit) => {
       const network = fetch(req)

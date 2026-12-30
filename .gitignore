@@ -19,3 +19,4 @@ local_server/out/
 # 依赖与 wav 源文件（mp3 由 scripts/encode_mp3.mjs 从 wav 生成；仓库只提交 mp3）
 node_modules/
 audio/vits/
+audio/cosy/

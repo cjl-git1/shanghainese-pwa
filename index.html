@@ -18,6 +18,24 @@
 <body>
   <div id="app" class="app"></div>
   <noscript>请打开 JavaScript 再试一次。</noscript>
-  <script type="module" src="./app.js"></script>
+  <script>
+    // 首屏看门狗：9 秒还没启动（弱网/脚本没加载出来）就显示「点我重试」，不让页面一直空白卡着
+    (function () {
+      function fail() {
+        if (window.__SHX_BOOTED__ || document.getElementById("boot-error")) return;
+        var el = document.createElement("div");
+        el.id = "boot-error";
+        el.innerHTML = '<div>网络有点慢，页面还没加载出来</div><button type="button" id="bootRetry">点我重试</button>';
+        document.body.appendChild(el);
+        el.querySelector("#bootRetry").onclick = function () { location.reload(); };
+      }
+      window.__shxBootFail = fail;
+      setTimeout(fail, 9000);
+      window.addEventListener("online", function () {
+        if (!window.__SHX_BOOTED__) location.reload();
+      });
+    })();
+  </script>
+  <script src="./app.bundle.js" defer onerror="window.__shxBootFail && window.__shxBootFail()"></script>
 </body>
 </html>

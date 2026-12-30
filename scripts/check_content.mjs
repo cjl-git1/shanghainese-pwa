@@ -107,10 +107,14 @@ const manifest = existsSync(manifestPath) ? JSON.parse(readFileSync(manifestPath
 const byVoice = { adult: 0, abao: 0, child: 0 };
 const missingByVoice = { adult: 0, abao: 0, child: 0 };
 let covered = 0;
+let coveredVits = 0;
+let coveredCosy = 0;
 for (const l of lines.values()) {
   byVoice[l.voice] = (byVoice[l.voice] || 0) + 1;
-  const m = manifest[l.key];
-  if (m && m.vits && existsSync(join(ROOT, m.vits))) covered++;
+  const m = manifest[l.key] || {};
+  if (m.vits && existsSync(join(ROOT, m.vits))) coveredVits++;
+  if (m.cosy && existsSync(join(ROOT, m.cosy))) coveredCosy++;
+  if ((m.cosy && existsSync(join(ROOT, m.cosy))) || (m.vits && existsSync(join(ROOT, m.vits)))) covered++;
   else missingByVoice[l.voice] = (missingByVoice[l.voice] || 0) + 1;
 }
 
@@ -150,6 +154,7 @@ docs.push("# 台词对照表（请长辈过目）");
 docs.push("");
 docs.push("> 由 `node scripts/check_content.mjs` 自动生成，请勿手改；改台词请改 `data/*.js` 后重跑。");
 docs.push("> 写法约定：勿（不）、伐（只作疑问助词）、搿（这）、个（的）、唻（了）、辣海（在）、呒没（没有）、几钿（多少钱）、困觉（睡觉）。");
+docs.push("> 语音：默认 CosyVoice2-Wu；VITS 为备用。");
 docs.push("");
 docs.push("## 一、重点核对清单（有争议或容易讲错的讲法）");
 docs.push("");
@@ -190,9 +195,9 @@ writeFileSync(join(ROOT, "docs", "台词对照.md"), docs.join("\n"), "utf8");
 
 // ---- 报告 ----
 console.log(`台词总数（去重后）：${list.length}（adult ${byVoice.adult} / abao ${byVoice.abao} / child ${byVoice.child}）`);
-console.log(`VITS 音频覆盖：${covered}/${list.length}`);
+console.log(`音频覆盖：CosyVoice ${coveredCosy}/${list.length}（默认）｜VITS ${coveredVits}/${list.length}（备用）｜至少有一套 ${covered}/${list.length}`);
 if (covered < list.length) {
-  console.log(`  未生成：adult ${missingByVoice.adult} / abao ${missingByVoice.abao} / child ${missingByVoice.child}（运行 scripts/tts_vits/gen_vits.py）`);
+  console.log(`  两套都没有：adult ${missingByVoice.adult} / abao ${missingByVoice.abao} / child ${missingByVoice.child}（运行 scripts/tts_cosy 或 scripts/tts_vits，再 node scripts/encode_mp3.mjs）`);
 }
 if (warnings.length) {
   console.log(`\n提醒（${warnings.length}）：`);
