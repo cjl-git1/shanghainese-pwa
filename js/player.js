@@ -1,15 +1,25 @@
 // 统一播放：本地预生成音频（manifest）→ 浏览器语音兜底（普通话）
 // 所有台词的音频文件名 = lineKey(voice, sh)，预生成脚本按同一规则写 audio/manifest.json。
+//
+// 播放策略（弱网优化）：
+//  1) 每句音频只用一个 fetch 取一次，取完整成 Blob 再交给 <audio> 播（blob URL 不会播一半卡住）；
+//  2) 预取和播放共用同一份进行中的请求（fetchClip），不会重复下载、不会互相抢带宽；
+//  3) 取音频超过 10 秒没拿到 → 这句立刻改用浏览器普通话语音，绝不让流程卡住或没声音。
 
 import { lineKey } from "./keys.js";
 import { getSettings } from "./store.js";
+
+const FETCH_TIMEOUT_MS = 10000;
+const PLAY_TIMEOUT_MS = 10000;
 
 let manifest = null;
 let manifestPromise = null;
 const audio = new Audio();
 audio.preload = "auto";
 let token = 0;
-let currentUrl = null;
+
+// absUrl -> { promise, ok, blobUrl }（同一句只下载一次；blob 整个会话保留，回听秒开）
+const clipCache = new Map();
 
 // 浏览器语音兜底状态
 let voicesReady = null;
@@ -55,46 +65,78 @@ export function provider() {
   return getSettings().voice === "cosy" ? "cosy" : "vits";
 }
 
-/** 某句在当前设置下有没有本地音频；返回相对路径或 null */
+/** 某句在当前设置下有没有本地音频；返回相对路径或 null（所选音色缺失时先用另一套顶上） */
 export async function clipUrl(voice, sh) {
   const m = await loadManifest();
   const key = lineKey(voice, sh.trim());
   const entry = m[key];
   if (!entry) return null;
-  // 所选音色缺失时，先用另一套已有音频顶上（cosy ↔ vits），都没有才退回浏览器普通话
   const p = provider();
   const other = p === "cosy" ? "vits" : "cosy";
   return entry[p] || entry[other] || null;
 }
 
-// 播放一个 URL，返回 { ended:boolean }；被新播放打断则 ended=false
+/** 下载（或复用进行中的下载 / 已下载好的）某句音频，返回 { promise, ok, blobUrl } */
+function fetchClip(absUrl) {
+  const old = clipCache.get(absUrl);
+  if (old) return old;
+  const rec = { ok: false, blobUrl: "", promise: null };
+  rec.promise = new Promise((resolve) => {
+    let done = false;
+    const fin = (ok) => {
+      if (done) return;
+      done = true;
+      clearTimeout(timer);
+      rec.ok = ok;
+      if (!ok) clipCache.delete(absUrl); // 失败了允许之后重试
+      resolve(ok);
+    };
+    const ctrl = new AbortController();
+    const timer = setTimeout(() => {
+      try {
+        ctrl.abort();
+      } catch (e) {}
+      fin(false);
+    }, FETCH_TIMEOUT_MS);
+    fetch(absUrl, { signal: ctrl.signal, cache: "force-cache" })
+      .then((r) => {
+        if (!r.ok) throw new Error("HTTP " + r.status);
+        return r.blob();
+      })
+      .then((blob) => {
+        if (!blob || blob.size < 200) throw new Error("empty");
+        rec.blobUrl = URL.createObjectURL(blob);
+        fin(true);
+      })
+      .catch(() => fin(false));
+  });
+  clipCache.set(absUrl, rec);
+  return rec;
+}
+
+// 播放一个已经在本地的 URL（blob: / data:）或远端 URL，返回 { ended, interrupted }
 function playUrl(url) {
   const my = ++token;
   stopSpeaking();
   return new Promise((resolve) => {
     let finished = false;
-    // 兜底：网络卡住 / 音频加载不出来时，最多等 8 秒就往下走，不让孩子干等
-    const hard = setTimeout(() => {
-      if (my === token) fin(false);
-    }, 8000);
+    const hard = setTimeout(() => fin(false), PLAY_TIMEOUT_MS);
     const fin = (ended) => {
       if (finished) return;
       finished = true;
       clearTimeout(hard);
       audio.onended = null;
       audio.onerror = null;
-      resolve({ ended });
+      audio.onloadedmetadata = null;
+      resolve({ ended, interrupted: my !== token });
     };
     audio.onended = () => fin(true);
     audio.onerror = () => fin(false);
     audio.src = url;
     audio.currentTime = 0;
-    currentUrl = url;
     const p = audio.play();
-    if (p && p.catch) {
-      p.catch(() => fin(false));
-    }
-    // 兜底：万一 onended 不触发（部分 iOS 后台情况），按已知时长结束
+    if (p && p.catch) p.catch(() => fin(false));
+    // 万一 onended 不触发（部分 iOS 后台情况），按已知时长结束
     audio.onloadedmetadata = () => {
       const dur = isFinite(audio.duration) ? audio.duration : 0;
       if (dur > 0) setTimeout(() => { if (my === token) fin(true); }, dur * 1000 + 1500);
@@ -112,19 +154,15 @@ function browserSpeak(text) {
   const my = ++token;
   if (!("speechSynthesis" in window) || !text) return Promise.resolve({ ended: false, fallback: true });
   stopSpeaking();
-  if (currentUrl) {
-    try {
-      audio.pause();
-    } catch (e) {}
-    currentUrl = null;
-  }
+  try {
+    audio.pause();
+  } catch (e) {}
   return loadVoices().then((voices) => {
     if (my !== token) return { ended: false, fallback: true };
     const u = new SpeechSynthesisUtterance(text);
     u.lang = "zh-CN";
     const zh = voices.filter((v) => /^zh|cmn|Chinese/i.test(v.lang + " " + v.name));
-    const prefer =
-      zh.find((v) => /Xiaoxiao|Xiaoyi|Tingting|婷婷|晓晓/i.test(v.name)) || zh[0];
+    const prefer = zh.find((v) => /Xiaoxiao|Xiaoyi|Tingting|婷婷|晓晓/i.test(v.name)) || zh[0];
     if (prefer) u.voice = prefer;
     u.rate = 0.95;
     u.pitch = 1.1;
@@ -152,23 +190,31 @@ function browserSpeak(text) {
  * 说一句台词。
  * @param {string} voice  adult | abao | child
  * @param {string} sh  上海话（决定音频文件）
- * @param {string} zh  普通话（仅兜底用，以及无障碍标签）
+ * @param {string} zh  普通话（本地音频拿不到时用浏览器语音读它）
  * @returns {Promise<{ended:boolean, fallback:boolean}>}
  */
 export async function speak(voice, sh, zh) {
   const url = await clipUrl(voice, sh);
   if (url) {
-    const target = new URL(url, location.href).href;
-    // 不带缓存破坏参数：SW 与服务端都能命中缓存
-    const res = await playUrl(target);
-    if (res.ended) return { ended: true, fallback: false };
-    // 播放失败（比如文件被删了/解码失败）→ 浏览器兜底
-    return browserSpeak(zh || sh);
+    let playable = "";
+    if (url.startsWith("data:")) {
+      playable = url; // 单文件版内嵌音频
+    } else {
+      const rec = fetchClip(new URL(url, location.href).href);
+      const ok = await rec.promise;
+      if (ok && rec.blobUrl) playable = rec.blobUrl;
+    }
+    if (playable) {
+      const res = await playUrl(playable);
+      if (res.ended) return { ended: true, fallback: false };
+      if (res.interrupted) return { ended: false, fallback: false }; // 被切屏/新播放打断，不补读
+    }
   }
+  // 没有本地音频 / 下载超时 / 播放失败 → 这句用浏览器普通话顶上，保证有声音、不卡流程
   return browserSpeak(zh || sh);
 }
 
-/** 播放任意 URL（可选「随便聊」服务端返回的音频） */
+/** 播放任意 URL（跟读录音 blob / 可选「随便聊」服务端返回的音频） */
 export function speakUrl(url) {
   return playUrl(new URL(url, location.href).href);
 }
@@ -179,7 +225,6 @@ export function stop() {
     audio.pause();
     audio.currentTime = 0;
   } catch (e) {}
-  currentUrl = null;
   loadVoices(); // 预热
   stopSpeaking();
 }
@@ -190,7 +235,7 @@ export function stopAll() {
 }
 
 /**
- * 逐句顺序预取（同一时间只有一个请求，不跟正在播的音频抢带宽）；
+ * 逐句顺序预取（同一时间只有一个下载；和播放共用 fetchClip，不会重复取）。
  * 单个失败直接跳过，绝不抛错。data: 开头的（单文件版）不用取。
  */
 export async function prefetch(entries) {
@@ -198,11 +243,10 @@ export async function prefetch(entries) {
     try {
       const url = await clipUrl(voice, sh);
       if (!url || url.startsWith("data:")) continue;
-      const abs = new URL(url, location.href).href;
-      if (abs === currentUrl) continue;
-      await fetch(abs, { cache: "force-cache" });
+      const rec = fetchClip(new URL(url, location.href).href);
+      await rec.promise;
     } catch (e) {
-      /* 预取失败无所谓，真到播的时候还会再取一次 */
+      /* 预取失败无所谓，真到播的时候还会再取一次（或走兜底） */
     }
   }
 }

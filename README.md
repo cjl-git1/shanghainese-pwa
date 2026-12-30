@@ -38,11 +38,11 @@ python -m http.server 8000
 | 之前 | 现在 |
 |---|---|
 | 首屏要加载 11 个 JS 模块 + CSS，任何一个慢/失败页面就白屏 | 打包成 1 个 `app.bundle.js`（约 74KB，gzip 后约 22KB），首屏只剩 页面 + 1 个 CSS + 1 个 JS + 音频清单 |
-| 进入一关就并发预取整关约 20 个音频，跟正在播的这句抢带宽 | 只顺序预取当前这一轮的 5 句；角色说完、孩子在想的时候再顺序预取下一轮，同一时间最多 1 个预取请求，永不和播放抢 |
+| 进入一关就并发预取整关约 20 个音频，跟正在播的这句抢带宽 | 当前这一轮的 5 句最优先，其余各轮在后台逐句顺序预热；同一时间最多 1 个下载，预取和播放共用同一次下载，绝不重复请求 |
 | mp3 64kbps，平均 15KB/句，全部 3.1MB | **mp3 48kbps，CosyVoice 平均 14.8KB/句（3.04MB）**，VITS 备用 11.4KB/句（2.35MB） |
-| 音频加载卡住时一直等 | 最多等 8 秒自动跳过这句（继续流程，不让孩子干等）；所选音色缺句时先用另一套本地音频顶，再不行才用浏览器普通话 |
+| 音频加载卡住时一直等；等待超时后这句直接没声音 | 每句先把整段 mp3 取成 Blob 再交给 `<audio>` 播（播到一半不会卡）；超过 10 秒还没取到，这句立刻改用浏览器普通话语音顶上——有声音、流程不卡；所选音色缺句时先用另一套本地音频顶 |
 | 弱网下脚本没加载出来 = 一直白屏 | 首屏看门狗：9 秒没启动就弹「网络有点慢，点我重试」按钮；网络恢复（online）自动刷新 |
-| Service Worker 预缓存 20 个文件 | 只预缓存 页面 + CSS + 1 个 JS + 清单 + 图标（v4），逐个安装、个别失败不拖垮整个离线外壳 |
+| Service Worker 预缓存 20 个文件 | 只预缓存 页面 + CSS + 1 个 JS + 清单 + 图标（v5），逐个安装、个别失败不拖垮整个离线外壳 |
 
 首次打开需要联网把外壳（约 100KB）拉下来；之后再打开 Service Worker 直接走本机缓存，基本秒开。
 
@@ -174,7 +174,7 @@ scripts/tts_vits/            VITS 备用音色批量生成
 scripts/gen_icons.py         生成 PWA 图标（Pillow）
 local_server/                可选「随便聊」本机服务（标准库）
 docs/台词对照.md             给长辈的核对表
-sw.js  manifest.webmanifest  icons/       PWA（缓存版本 shx-v4）
+sw.js  manifest.webmanifest  icons/       PWA（缓存版本 shx-v5）
 models/  .venv-tts/  .venv-cosy/  node_modules/   模型、环境与依赖（gitignore）
 ```
 
@@ -194,6 +194,7 @@ node scripts\e2e_full.mjs   --base https://cjl-git1.github.io/shanghainese-pwa/ 
 - **音频体检** `verify_audio.mjs`：422 个 mp3 全部在 headless Chrome 里 `decodeAudioData` 成功；CosyVoice 211 句共 3.04MB、平均 14.8KB/句、时长 0.98–5.26s（平均 2.52s），无静音、无过短/过长、无削波；VITS 211 句共 2.35MB、平均 11.4KB/句。
 - **发音自检** `verify_audio_asr.py`（吴语 ASR 回听，归一化字符错误率）：CosyVoice **12.1%**（逐字一致 104/211 句），VITS 17.8%（60/211）——ASR 在真实长语音上的基线约 14%，短句语气词更容易听错。据此在 CosyVoice 之前已把 VITS 读不准的「晚安 / 好梦」改成了「明朝会 / 困得香香个」。
 - **全量点按** `e2e_full.mjs`：6 关 + 5 个话题从头玩到过关（78 次点选）全部通过，得 6 颗星，家长角落台词表 214 行、语音覆盖 CosyVoice 211/211；网络请求 0 失败、0 控制台/页面异常；首屏/外壳请求 8 个（页面、styles.css、app.bundle.js、manifest、图标、manifest.json）。
+- **弱网模拟**（`e2e_full.mjs --only greet --kbps 80` / `--kbps 40`，用 CDP 限速到 80 / 40 KB/s）：两种限速下第 1 关都完整通过（约 32 秒），21 个音频各下载一次、0 请求失败、0 页面异常——没有出现卡住或静音跳句。20 KB/s 时首屏 9 秒看门狗会按预期弹出「点我重试」（外壳约 110KB，弱网首次加载需要更久，可点重试或等网络恢复自动刷新）。
 - **可选「随便聊」**：stub 大模型下动态回复、音频播放、下一轮推进正常；没有大模型时 502，App 落回预设回复。
 - **还没做的**：真机（iPhone/Android 加到主屏幕）实测、真实 llama.cpp/Ollama 模型。
 

@@ -158,9 +158,20 @@ function enterItem(kind, idx) {
     recState: "idle", // idle | recording | stopping | playing
     run: runId,
   };
-  prefetch(turnEntries(item, 0)); // 只预取当前这一轮的 5 句
+  prefetch(turnEntries(item, 0)); // 当前这一轮的 5 句最优先
+  prefetchRest(item, runId); // 后面几轮 + 结束语在后台逐句预热（和播放共用下载，不重复、不抢带宽）
   renderPlay();
   sayTurn();
+}
+
+// 后台把这一关/话题剩余台词逐句取好（每句一次、按顺序，随时可被切屏打断）
+async function prefetchRest(item, run) {
+  for (let t = 1; t < item.turns.length; t++) {
+    if (run !== runId) return;
+    await prefetch(turnEntries(item, t));
+  }
+  if (run !== runId) return;
+  await prefetch([{ voice: "abao", sh: item.finale.sh }]);
 }
 
 function renderPlay() {

@@ -22,6 +22,7 @@ const only = argVal("--only", "")
   .filter(Boolean);
 const shot = argVal("--shot", "");
 const itemTimeout = Number(argVal("--item-timeout", "120000"));
+const kbps = Number(argVal("--kbps", "0")); // >0 时用 CDP 模拟手机弱网（下载/上传都限速到这个 KB/s）
 
 const sceneIds = scenes.map((s) => s.id).filter((id) => !only.length || only.includes(id));
 const chatIds = chatTopics.map((s) => s.id).filter((id) => !only.length || only.includes(id));
@@ -31,7 +32,15 @@ const totalTurns = (list, ids) =>
 const browser = await launch({ width: 390, height: 844 });
 const { goto, evaluate, requests, consoleErrors, pageErrors, close } = browser;
 
-console.log(`打开 ${BASE} ...`);
+console.log(`打开 ${BASE} ...` + (kbps > 0 ? `（模拟弱网 ${kbps} KB/s）` : ""));
+if (kbps > 0) {
+  await browser.send("Network.emulateNetworkConditions", {
+    offline: false,
+    latency: 150,
+    downloadThroughput: Math.round((kbps * 1024) / 8),
+    uploadThroughput: Math.round((kbps * 1024) / 8),
+  });
+}
 await goto(BASE, { waitMs: 500 });
 const ready = await evaluate(`
   for (let i = 0; i < 80; i++) {

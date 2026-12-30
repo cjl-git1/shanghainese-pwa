@@ -1,5 +1,5 @@
 /* 阿宝讲上海话 Service Worker —— 外壳（3 个文件）+ 台词清单 + 音频全部离线可用 */
-const VERSION = "shx-v4";
+const VERSION = "shx-v5";
 const SHELL = [
   "./",
   "./index.html",
