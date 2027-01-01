@@ -164,11 +164,28 @@ const raw = await evaluate(inPage, { timeout: Math.max(600000, (sceneIds.length 
 const res = typeof raw === "string" ? JSON.parse(raw) : { sceneOk: 0, chatOk: 0, log: ["EXC " + JSON.stringify(raw)] };
 for (const line of res.log) console.log("  " + line);
 
+// 等所有在途请求结束（最多 15 秒）：切屏时被主动中断的预取请求（canceled）属正常，不算失败
+{
+  const tWait = Date.now();
+  while (Date.now() - tWait < 15000) {
+    const pending = requests.filter((r) => !r.status && !r.failed);
+    if (!pending.length) break;
+    await sleep(500);
+  }
+  const stillPending = requests.filter((r) => !r.status && !r.failed);
+  if (stillPending.length) console.log(`注意：还有 ${stillPending.length} 个请求没有结束（记为失败）：` + stillPending.slice(0, 5).map((r) => r.url.split("/").pop()).join(", "));
+  for (const r of stillPending) {
+    r.failed = true;
+    r.error = "timeout(no response)";
+  }
+}
+const canceled = requests.filter((r) => r.canceled && !r.status).length;
+if (canceled) console.log(`说明：${canceled} 个请求在拿到响应前被页面主动中断（切屏时取消的后台预取），不计入失败`);
 if (shot) await browser.screenshot(shot);
 
 // ---------- 网络与报错统计 ----------
 await sleep(300);
-const bad = requests.filter((r) => r.failed || (r.status && !r.ok));
+const bad = requests.filter((r) => (r.failed && !r.canceled) || (r.status && !r.ok && !r.canceled));
 const audioReqs = requests.filter((r) => /\/audio\/(mp3|vits|cosy|mp3-cosy)\//.test(r.url));
 const failedAudio = audioReqs.filter((r) => r.failed || !r.ok);
 const audioFromSw = audioReqs.filter((r) => r.status === 200 && r.bytes === 0).length;

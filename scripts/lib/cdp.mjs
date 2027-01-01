@@ -114,6 +114,7 @@ export async function launch({ width = 390, height = 844, mobile = true, deviceS
     if (r) {
       r.failed = true;
       r.error = p.errorText;
+      r.canceled = !!p.canceled;
     }
   });
   on("Runtime.consoleAPICalled", (p) => {
