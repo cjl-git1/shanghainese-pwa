@@ -193,7 +193,9 @@ node scripts\e2e_full.mjs   --base https://cjl-git1.github.io/shanghainese-pwa/ 
 - **台词**：211 句（adult 58 / abao 76 / child 77），全部有 CosyVoice 和 VITS 两套 mp3。
 - **音频体检** `verify_audio.mjs`：422 个 mp3 全部在 headless Chrome 里 `decodeAudioData` 成功；CosyVoice 211 句共 3.04MB、平均 14.8KB/句、时长 0.98–5.26s（平均 2.52s），无静音、无过短/过长、无削波；VITS 211 句共 2.35MB、平均 11.4KB/句。
 - **发音自检** `verify_audio_asr.py`（吴语 ASR 回听，归一化字符错误率）：CosyVoice **12.1%**（逐字一致 104/211 句），VITS 17.8%（60/211）——ASR 在真实长语音上的基线约 14%，短句语气词更容易听错。据此在 CosyVoice 之前已把 VITS 读不准的「晚安 / 好梦」改成了「明朝会 / 困得香香个」。
-- **全量点按** `e2e_full.mjs`：6 关 + 5 个话题从头玩到过关（78 次点选）全部通过，得 6 颗星，家长角落台词表 214 行、语音覆盖 CosyVoice 211/211；网络请求 0 失败、0 控制台/页面异常；首屏/外壳请求 8 个（页面、styles.css、app.bundle.js、manifest、图标、manifest.json）。
+- **全量点按** `e2e_full.mjs`：6 关 + 5 个话题从头玩到过关（78 次点选）全部通过，得 6 颗星，家长角落台词表 214 行、语音覆盖 CosyVoice 211/211、VITS 211/211。
+  - 本机：357 秒，339 个请求 0 失败、0 控制台/页面异常；音频请求 203 个（重复台词走内存缓存不重复下载）。
+  - 线上 GitHub Pages（同一套脚本指向线上地址）：369 秒全部通过，6/6 + 5/5，0 失败、0 异常。首屏/外壳请求 8 个（页面、styles.css、app.bundle.js、manifest、图标 ×3、manifest.json；日志里那些 `<uuid>:206` 是浏览器对已在内存里的音频做分段读取，不是额外的网络文件）。
 - **弱网模拟**（`e2e_full.mjs --only greet --kbps 80` / `--kbps 40`，用 CDP 限速到 80 / 40 KB/s）：两种限速下第 1 关都完整通过（约 32 秒），21 个音频各下载一次、0 请求失败、0 页面异常——没有出现卡住或静音跳句。20 KB/s 时首屏 9 秒看门狗会按预期弹出「点我重试」（外壳约 110KB，弱网首次加载需要更久，可点重试或等网络恢复自动刷新）。
 - **可选「随便聊」**：stub 大模型下动态回复、音频播放、下一轮推进正常；没有大模型时 502，App 落回预设回复。
 - **还没做的**：真机（iPhone/Android 加到主屏幕）实测、真实 llama.cpp/Ollama 模型。
